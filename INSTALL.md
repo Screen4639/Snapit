@@ -105,6 +105,8 @@ The full feature list is in [README.txt](README.txt).
 
 Because SnapIt is loaded from a folder, it doesn't update by itself.
 
+When a newer version is released, a green **A new version is available** notice appears at the top of the SnapIt popup. It has **Download** and **How to update** links. To update:
+
 1. Download the new ZIP (Step 1) and extract it.
 2. Copy the new files over the old folder, replacing everything. Keep the **same folder location**.
 3. On the extensions page, click the round **reload** arrow on the SnapIt card.

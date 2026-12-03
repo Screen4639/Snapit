@@ -31,6 +31,28 @@ chrome.alarms.onAlarm.addListener(async a => {
   }
 });
 
+// ---------- "Update available" notice for ZIP installs ----------
+// People who installed from the GitHub ZIP can't be updated automatically (a browser can't replace the
+// files of an unpacked extension). So just look at the version on GitHub every few hours and remember it;
+// the popup shows a banner when it is newer than the installed one.
+const GITHUB_MANIFEST_URL = 'https://raw.githubusercontent.com/Screen4639/Snapit/main/manifest.json';
+const newer = (a, b) => {
+  const x = a.split('.').map(Number), y = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+};
+async function checkGithubVersion() {
+  try {
+    const remote = (await (await fetch(GITHUB_MANIFEST_URL, { cache: 'no-store' })).json()).version;
+    if (typeof remote === 'string') await chrome.storage.local.set({ latestVersion: remote });
+  } catch (e) {
+    // Offline or GitHub unreachable: keep what we knew and try again later.
+  }
+}
+chrome.alarms.create('github-check', { delayInMinutes: 1, periodInMinutes: 360 });
+chrome.alarms.onAlarm.addListener(a => { if (a.name === 'github-check') checkGithubVersion(); });
+chrome.runtime.onStartup.addListener(checkGithubVersion);
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.target === 'offscreen') return;
   touch();
