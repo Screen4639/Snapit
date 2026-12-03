@@ -1,0 +1,108 @@
+# Install SnapIt (about 2 minutes)
+
+SnapIt is a screenshot extension for Chromium browsers. It isn't in a web store, so you load it yourself in five short steps. The steps are the same on every computer. Only the extensions page address and a couple of menu names differ.
+
+**Works on:** Windows, macOS, Linux and ChromeOS, in Chrome, Brave, Edge, Vivaldi, Opera and Arc.
+**Doesn't work on:** Safari, Firefox, phones and tablets.
+
+---
+
+## Step 1. Download
+
+Go to **https://github.com/Screen4639/Snapit**, click the green **Code** button, then **Download ZIP**.
+
+![Download ZIP from GitHub](docs/images/step1-download.svg)
+
+Direct link: https://github.com/Screen4639/Snapit/archive/refs/heads/main.zip
+
+## Step 2. Unzip it and keep the folder
+
+Extract the ZIP. Move the folder somewhere it can stay, such as Documents. **The browser runs SnapIt straight from this folder, so don't delete or move it afterwards.**
+
+![Unzip the download](docs/images/step2-extract.svg)
+
+| Your computer | How to extract |
+|---|---|
+| **Windows** | Right-click the ZIP, then **Extract All...**, then **Extract**. |
+| **macOS** | Double-click the ZIP. |
+| **Linux** | Right-click, then **Extract Here**. Or run `unzip Snapit-main.zip` in a terminal. |
+| **ChromeOS** | Open **Files**, double-click the ZIP, then **Copy to My files** and drag the folder to **My files**. |
+
+Open the extracted folder. You should see `manifest.json` right inside it. If you only see one more folder, use that inner one in Step 4.
+
+## Step 3. Open the extensions page and turn on Developer mode
+
+Paste the address for your browser into the address bar:
+
+| Browser | Address |
+|---|---|
+| Chrome | `chrome://extensions` |
+| Brave | `brave://extensions` |
+| Edge | `edge://extensions` |
+| Vivaldi | `vivaldi://extensions` |
+| Opera | `opera://extensions` |
+| Arc | `arc://extensions` |
+
+Turn on the **Developer mode** switch. It's at the top right. On Edge it's in the left-hand menu.
+
+![Turn on Developer mode](docs/images/step3-devmode.svg)
+
+Developer mode is safe to leave on. It only unlocks the "Load unpacked" button.
+
+## Step 4. Load the extension
+
+Click **Load unpacked**, pick the unzipped SnapIt folder (the one containing `manifest.json`), and confirm.
+
+![Load unpacked](docs/images/step4-load.svg)
+
+| Your computer | What you'll see |
+|---|---|
+| **Windows / Linux** | A file window. Click the folder once, then **Select Folder**. |
+| **macOS** | A Finder window. Click the folder once, then **Select** (or **Open**). |
+| **ChromeOS** | The Files picker. Pick the folder under **My files**, then **Open**. |
+
+"SnapIt - Page Screenshot" now appears in your extension list.
+
+## Step 5. Pin it to the toolbar
+
+Click the puzzle-piece icon next to the address bar, then the pin next to SnapIt.
+
+![Pin SnapIt](docs/images/step5-pin.svg)
+
+Done. Click the SnapIt icon on any web page to start.
+
+---
+
+## Using it
+
+- Click the icon, then choose **Select area**, **Full page** or **Visible**.
+- Shortcuts: `Alt+Shift+A` select area, `Alt+Shift+F` full page, `Alt+Shift+V` visible.
+  - **Mac:** use `Option+Shift` in place of `Alt+Shift`.
+  - To change them, open `chrome://extensions/shortcuts` (use your browser's prefix, like `brave://`).
+- A preview tab opens after each capture. You can crop, blur, draw, then **Save** or **Copy**.
+- Screenshots save to your **Downloads/Screenshots** folder. Click **Change** next to "Save to" in the popup to pick another folder.
+
+The full feature list is in [README.txt](README.txt).
+
+## Updating
+
+Because SnapIt is loaded from a folder, it doesn't update from a store.
+
+1. Download the new ZIP (Step 1) and extract it.
+2. Copy the new files over the old folder, replacing everything. Keep the **same folder location**.
+3. On the extensions page, click the round **reload** arrow on the SnapIt card.
+
+Check the version number on the SnapIt card to confirm. If you were given a shared (Dropbox) folder, updates reload on their own a few minutes after the files sync, so skip these steps.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| **"Load unpacked" is missing** | Turn on **Developer mode** (Step 3). |
+| **"Manifest file is missing or unreadable"** | You picked the wrong folder. Pick the one with `manifest.json` directly inside it. |
+| **SnapIt vanished after a restart or "Disable developer mode extensions" banner** | The folder was moved or deleted. Put it back and click **Load unpacked** again. On Chrome and Edge, click **Keep** or dismiss the warning if it appears. |
+| **The icon isn't in the toolbar** | Click the puzzle icon and pin SnapIt (Step 5). |
+| **Nothing happens on a page** | Browsers block extensions on internal pages (`chrome://`, `brave://`, the Web Store). Try a normal website. |
+| **A red "!" on the icon** | The capture failed. Reload the page and try again. |
+| **The extension is managed by your organization** | Work or school computers may block unpacked extensions. Ask your IT admin. |
+| **Shortcut doesn't work** | Another app or extension may use it. Change it at `chrome://extensions/shortcuts`. |
