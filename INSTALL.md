@@ -1,8 +1,6 @@
 # Install SnapIt (about 2 minutes)
 
-SnapIt is a screenshot extension for Chromium browsers.
-
-> **New to this?** You can't find SnapIt by searching a store, and there's no "Add to Chrome" button. Instead you download its folder and add it by hand from your browser's **Extensions** page using **Load unpacked**. Browsers call this "developer mode", but it's a normal, safe way to add an extension. You do it once, and the steps below walk you through it.
+SnapIt is a screenshot extension for Chromium browsers. To set it up, you download the folder and add it from your browser's Extensions page using **Load unpacked**. It takes five short steps, and they're the same on every computer. Only the extensions page address and a couple of menu names differ.
 
 **Works on:** Windows, macOS, Linux and ChromeOS, in Chrome, Brave, Edge, Vivaldi, Opera and Arc.
 **Doesn't work on:** Safari, Firefox, phones and tablets.
