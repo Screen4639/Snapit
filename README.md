@@ -13,7 +13,7 @@ To set it up, add it from your browser's Extensions page with **Load unpacked**:
 3. Click **Load unpacked** and pick the unzipped folder.
 4. Pin SnapIt from the puzzle-piece menu.
 
-![Download ZIP from GitHub](docs/images/step1-download.svg)
+<img src="docs/images/step4-load-unpacked.png" alt="Load unpacked button on the extensions page" width="700">
 
 **[Full step-by-step guide with pictures for every platform](INSTALL.md)**
 

@@ -2,6 +2,8 @@
 
 SnapIt is a screenshot extension for Chromium browsers. To set it up, you download the folder and add it from your browser's Extensions page using **Load unpacked**. It takes five short steps, and they're the same on every computer. Only the extensions page address and a couple of menu names differ.
 
+_Screenshots are from Edge. Other browsers look very similar._
+
 **Works on:** Windows, macOS, Linux and ChromeOS, in Chrome, Brave, Edge, Vivaldi, Opera and Arc.
 **Doesn't work on:** Safari, Firefox, phones and tablets.
 
@@ -11,15 +13,11 @@ SnapIt is a screenshot extension for Chromium browsers. To set it up, you downlo
 
 Go to **https://github.com/Screen4639/Snapit**, click the green **Code** button, then **Download ZIP**.
 
-![Download ZIP from GitHub](docs/images/step1-download.svg)
-
 Direct link: https://github.com/Screen4639/Snapit/archive/refs/heads/main.zip
 
 ## Step 2. Unzip it and keep the folder
 
 Extract the ZIP. Move the folder somewhere it can stay, such as Documents. **The browser runs SnapIt straight from this folder, so don't delete or move it afterwards.**
-
-![Unzip the download](docs/images/step2-extract.svg)
 
 | Your computer | How to extract |
 |---|---|
@@ -32,7 +30,15 @@ Open the extracted folder. You should see `manifest.json` right inside it. If yo
 
 ## Step 3. Open the extensions page and turn on Developer mode
 
-Paste the address for your browser into the address bar:
+Click the **puzzle-piece icon** next to the address bar.
+
+<img src="docs/images/step3a-puzzle-icon.png" alt="Puzzle-piece icon next to the address bar" width="700">
+
+Choose **Manage extensions**.
+
+<img src="docs/images/step3b-manage-extensions.png" alt="Manage extensions in the menu" width="300">
+
+You can also paste the address for your browser into the address bar:
 
 | Browser | Address |
 |---|---|
@@ -43,9 +49,20 @@ Paste the address for your browser into the address bar:
 | Opera | `opera://extensions` |
 | Arc | `arc://extensions` |
 
-Turn on the **Developer mode** switch. It's at the top right. On Edge it's in the left-hand menu.
+Now turn on **Developer mode**. It's a switch on the Extensions page itself, not in the browser's main Settings. Where it sits depends on your browser:
 
-![Turn on Developer mode](docs/images/step3-devmode.svg)
+| Browser | Where to find the Developer mode switch |
+|---|---|
+| **Chrome** | Top right of the Extensions page |
+| **Brave** | Top right of the Extensions page |
+| **Opera** | Top right of the Extensions page |
+| **Vivaldi** | Top right of the Extensions page |
+| **Arc** | Top right of the Extensions page |
+| **Edge** | Bottom of the panel on the left side (shown below) |
+
+Click the switch so it turns blue. New buttons appear: **Load unpacked**, **Pack extension** and **Update**. If you don't see them, the switch is still off.
+
+<img src="docs/images/step3c-developer-mode.png" alt="Developer mode switch" width="700">
 
 Developer mode is safe to leave on. It only unlocks the "Load unpacked" button.
 
@@ -53,7 +70,7 @@ Developer mode is safe to leave on. It only unlocks the "Load unpacked" button.
 
 Click **Load unpacked**, pick the unzipped SnapIt folder (the one containing `manifest.json`), and confirm.
 
-![Load unpacked](docs/images/step4-load.svg)
+<img src="docs/images/step4-load-unpacked.png" alt="Load unpacked button" width="700">
 
 | Your computer | What you'll see |
 |---|---|
@@ -65,9 +82,9 @@ Click **Load unpacked**, pick the unzipped SnapIt folder (the one containing `ma
 
 ## Step 5. Pin it to the toolbar
 
-Click the puzzle-piece icon next to the address bar, then the pin next to SnapIt.
+Click the puzzle-piece icon again, then the pin next to SnapIt.
 
-![Pin SnapIt](docs/images/step5-pin.svg)
+<img src="docs/images/step5-pin.png" alt="Pin SnapIt to the toolbar" width="360">
 
 Done. Click the SnapIt icon on any web page to start.
 
