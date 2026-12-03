@@ -6,7 +6,7 @@ Works on Windows, macOS, Linux and ChromeOS in Chrome, Brave, Edge, Vivaldi, Ope
 
 ## Install (2 minutes)
 
-SnapIt isn't in a web store, so you load it yourself:
+SnapIt is only available on GitHub, not in any extension store, so you load it yourself:
 
 1. **Download** the [ZIP](https://github.com/Screen4639/Snapit/archive/refs/heads/main.zip) and unzip it somewhere permanent.
 2. Open your browser's extensions page (`chrome://extensions`, `brave://extensions`, `edge://extensions`, ...) and turn on **Developer mode**.
