@@ -1,0 +1,8 @@
+# local state / secrets
+watch-github.log
+*.log
+.env
+.claude/
+graphify-out/
+node_modules/
+push.config.txt
