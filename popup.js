@@ -58,3 +58,20 @@ document.querySelectorAll('button[data-mode]').forEach(btn => {
     window.close();
   });
 });
+
+// "Update available" banner: background.js stores the newest version found on GitHub.
+chrome.storage.local.get('latestVersion').then(({ latestVersion }) => {
+  const mine = chrome.runtime.getManifest().version;
+  const n = v => v.split('.').map(Number);
+  const [a, b] = [n(latestVersion || '0'), n(mine)];
+  const newer = [0, 1, 2].map(i => (a[i] || 0) - (b[i] || 0)).find(d => d) > 0;
+  if (!latestVersion || !newer) return;
+  el('updateText').textContent = `Version ${latestVersion} is out. You have ${mine}.`;
+  el('update').hidden = false;
+});
+el('updateGet').addEventListener('click', () => {
+  chrome.tabs.create({ url: 'https://github.com/Screen4639/Snapit/archive/refs/heads/main.zip' });
+});
+el('updateHow').addEventListener('click', () => {
+  chrome.tabs.create({ url: 'https://github.com/Screen4639/Snapit/blob/main/INSTALL.md#updating' });
+});

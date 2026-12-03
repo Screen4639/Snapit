@@ -52,10 +52,19 @@
   .where b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
   .where .link, .note .link { margin-top: 0; }
   .note.warn { color: #ffb347; }
+  .update { background: #2d3a2b; border: 1px solid #4c7a47; border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.4; }
+  .update b { display: block; font-size: 12.5px; }
+  .update .link { margin: 4px 10px 0 0; color: #b9e3b3; }
 </style>
 </head>
 <body>
   <header><img src="icon48.png" alt=""><b>SnapIt</b><small>Page screenshots</small></header>
+
+  <div class="update" id="update" hidden>
+    <b>A new version is available</b>
+    <span id="updateText"></span><br>
+    <a class="link" id="updateGet">Download</a><a class="link" id="updateHow">How to update</a>
+  </div>
 
   <button class="main" data-mode="area">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">

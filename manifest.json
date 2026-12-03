@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SnapIt - Page Screenshot",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "Screenshot the visible area, the full page, or any stretch of the page you pick (start point to end point, any length).",
   "permissions": ["activeTab", "scripting", "downloads", "storage", "offscreen", "alarms"],
   "action": {
