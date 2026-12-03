@@ -1,6 +1,6 @@
 # Install SnapIt (about 2 minutes)
 
-SnapIt is a screenshot extension for Chromium browsers. It isn't in a web store, so you load it yourself in five short steps. The steps are the same on every computer. Only the extensions page address and a couple of menu names differ.
+SnapIt is a screenshot extension for Chromium browsers. To set it up, you download the folder and add it from your browser's Extensions page using **Load unpacked**. It takes five short steps, and they're the same on every computer. Only the extensions page address and a couple of menu names differ.
 
 **Works on:** Windows, macOS, Linux and ChromeOS, in Chrome, Brave, Edge, Vivaldi, Opera and Arc.
 **Doesn't work on:** Safari, Firefox, phones and tablets.
@@ -86,7 +86,7 @@ The full feature list is in [README.txt](README.txt).
 
 ## Updating
 
-Because SnapIt is loaded from a folder, it doesn't update from a store.
+Because SnapIt is loaded from a folder, it doesn't update by itself.
 
 1. Download the new ZIP (Step 1) and extract it.
 2. Copy the new files over the old folder, replacing everything. Keep the **same folder location**.
@@ -100,7 +100,7 @@ Check the version number on the SnapIt card to confirm. If you were given a shar
 |---|---|
 | **"Load unpacked" is missing** | Turn on **Developer mode** (Step 3). |
 | **"Manifest file is missing or unreadable"** | You picked the wrong folder. Pick the one with `manifest.json` directly inside it. |
-| **SnapIt vanished after a restart or "Disable developer mode extensions" banner** | The folder was moved or deleted. Put it back and click **Load unpacked** again. On Chrome and Edge, click **Keep** or dismiss the warning if it appears. |
+| **SnapIt disappeared or shows an error after a restart** | The folder was moved or deleted. Put it back and click **Load unpacked** again. Chrome and Edge may also show a "developer mode extensions" warning at startup: dismiss it, and don't choose to disable SnapIt. |
 | **The icon isn't in the toolbar** | Click the puzzle icon and pin SnapIt (Step 5). |
 | **Nothing happens on a page** | Browsers block extensions on internal pages (`chrome://`, `brave://`, the Web Store). Try a normal website. |
 | **A red "!" on the icon** | The capture failed. Reload the page and try again. |
