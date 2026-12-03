@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SnapIt preview</title>
+<link rel="icon" href="icon16.png">
+<style>
+  :root { --bg: #16171b; --bar: #1e1f24; --btn: #2b2d34; --line: #3a3c44; --text: #eee; --accent: #fb542b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+           padding: 8px 12px; background: var(--bar); border-bottom: 1px solid var(--line); }
+  .group { display: flex; gap: 4px; align-items: center; }
+  .sep { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
+  button, select { font: inherit; color: var(--text); background: var(--btn); border: 1px solid var(--line);
+                   border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: #666; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.tool.on { background: #3d2a25; border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: #ff6d47; }
+  kbd { font: 10px ui-monospace, monospace; opacity: .55; margin-left: 4px; }
+  #status { margin-left: auto; opacity: .8; }
+  #status a { color: var(--accent); cursor: pointer; text-decoration: underline; }
+  #status.err { color: #ff7a7a; opacity: 1; }
+  main { padding: 20px; display: flex; justify-content: center; }
+  #wrap { position: relative; max-width: 100%; }
+  canvas { display: block; max-width: 100%; height: auto; box-shadow: 0 2px 16px rgba(0,0,0,.5); background: #fff; touch-action: none; }
+  canvas.drawing { cursor: crosshair; }
+  canvas.typing { cursor: text; }
+  .swatch { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid var(--line); }
+  .swatch.on { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+  #sizes { gap: 8px; }
+  #size { width: 140px; accent-color: var(--accent); cursor: pointer; }
+  #sizeDot { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
+  #sizeDot i { display: block; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); }
+  #sizeVal { min-width: 34px; font-variant-numeric: tabular-nums; opacity: .8; }
+  #textEdit { position: absolute; z-index: 1; margin: 0; padding: 0; border: 1px dashed rgba(255,255,255,.8);
+              background: rgba(0,0,0,.25); outline: none; resize: none; overflow: hidden; white-space: pre;
+              font-weight: bold; font-family: system-ui, "Segoe UI", Arial, sans-serif; line-height: 1.25;
+              min-width: 40px; }
+  #msg { padding: 60px 20px; text-align: center; opacity: .7; }
+  .hint { font-size: 11px; opacity: .5; text-align: center; padding: 0 0 20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="group">
+    <button class="tool" data-tool="crop" title="Crop (C)">Crop<kbd>C</kbd></button>
+    <button class="tool" data-tool="blur" title="Blur / hide private info (B)">Blur<kbd>B</kbd></button>
+  </div>
+  <div class="sep"></div>
+  <div class="group">
+    <button class="tool" data-tool="rect" title="Box (R)">Box<kbd>R</kbd></button>
+    <button class="tool" data-tool="ellipse" title="Circle (O)">Circle<kbd>O</kbd></button>
+    <button class="tool" data-tool="arrow" title="Arrow (A)">Arrow<kbd>A</kbd></button>
+    <button class="tool" data-tool="pen" title="Pen - draw freehand (P)">Pen<kbd>P</kbd></button>
+    <button class="tool" data-tool="hl" title="Highlighter (H). Hold Shift for a straight line">Highlight<kbd>H</kbd></button>
+    <button class="tool" data-tool="text" title="Text - click where it should go (T)">Text<kbd>T</kbd></button>
+    <button class="tool" data-tool="step" title="Numbered steps - click to drop 1, 2, 3… (N)">1 2 3<kbd>N</kbd></button>
+    <button class="tool" data-tool="spot" title="Spotlight - dims everything except the areas you drag (S)">Spotlight<kbd>S</kbd></button>
+  </div>
+  <div class="sep"></div>
+  <div class="group" id="colors" title="Colour"></div>
+  <div class="group" id="sizes" title="Pen / border thickness, also sets text and number size ( [ and ] to adjust )">
+    <input type="range" id="size" min="0" max="100" step="1">
+    <span id="sizeDot"><i></i></span>
+    <span id="sizeVal"></span>
+  </div>
+  <div class="group">
+    <button id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+    <button id="clear" title="Remove all drawings" disabled>Clear</button>
+  </div>
+  <div class="sep"></div>
+  <div class="group">
+    <select id="format" title="File format">
+      <option value="png">PNG</option>
+      <option value="jpeg">JPEG</option>
+      <option value="webp">WebP</option>
+      <option value="pdf">PDF</option>
+    </select>
+    <button id="save" class="primary" title="Save (Ctrl+S)" disabled>Save</button>
+    <button id="copy" title="Copy image (Ctrl+C)" disabled>Copy</button>
+  </div>
+  <span id="status"></span>
+</header>
+<main>
+  <div id="msg">Preparing preview…</div>
+  <div id="wrap" hidden><canvas id="cv"></canvas></div>
+</main>
+<div class="hint" id="hint" hidden>Edits are applied at full resolution when you save. Closing this tab discards the capture.</div>
+<script src="settings.js"></script>
+<script src="shapes.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>
